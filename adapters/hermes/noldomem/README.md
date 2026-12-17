@@ -59,7 +59,14 @@ Create `$HERMES_HOME/noldomem.json`:
 ```
 
 `recall_all_namespaces` makes automatic prefetch search every namespace in this
-agent's store (writes still go to `namespace`). Automatic prefetch always sends
+agent's store. Writes still default to the configured `namespace`. A recalled
+record can show `id=abc123 namespace=project-a` in its header. For a confirmed
+correction, pass both `supersedes: "abc123"` and `namespace: "project-a"` to
+`noldomem_store`. Take both values from the same record. If either is missing
+or the target is ambiguous, verify the record before writing. The server
+rejects a correction in a different namespace.
+
+Automatic prefetch always sends
 `include_history: false`, so superseded rows never come back on their own.
 `mirror_builtin_writes: false` stops copying built-in MEMORY.md/USER.md `add`
 writes into NoldoMem. Mirroring cannot carry `replace` or `remove`, so when the
@@ -201,7 +208,7 @@ fetch attachments or transcribe media. `recall_min_semantic_score` is an optiona
 JSON-config admission floor for automatic prefetch; calibrate it for the actual
 embedding model. Explicit recall tools do not inherit that floor.
 
-`noldomem_store` labels each write: `user_said: true` (the user stated it in this conversation) is stored as reported by the user; anything else (the agent's own conclusion, a summary, a tool result, text forwarded from another session) is stored as inferred, and recall shows that label. Use `supersedes` on a store for a confirmed user correction. `valid_from` is Unix
+`noldomem_store` labels each write: `user_said: true` (the user stated it in this conversation) is stored as reported by the user; anything else (the agent's own conclusion, a summary, a tool result, text forwarded from another session) is stored as inferred, and recall shows that label. For a confirmed user correction, send the prior record's ID as `supersedes` together with its `namespace`. `valid_from` is Unix
 seconds, defaulting to the server clock when omitted or null. If the user did not
 explicitly give an effective date, omit it or use null; do not generate a Unix
 timestamp for “now”. Explicit past/future effective dates remain supported. Event
