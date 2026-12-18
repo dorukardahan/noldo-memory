@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.0.3] - 2026-12-18
+
+### Fixed
+- Hermes automatic recall now shows each record's namespace next to its ID. With `recall_all_namespaces` enabled, Hermes can pass the original namespace with `supersedes` when correcting a record outside the default write namespace (#49).
+- Hermes keeps the entire record header together when space is limited. It omits malformed identifiers and invalid namespace labels, and leaves the namespace absent for older responses that lack it (#49).
+
 ## [2.0.2] - 2026-10-10
 
 ### Fixed
