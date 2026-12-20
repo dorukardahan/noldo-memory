@@ -1660,6 +1660,39 @@ def test_doctor_host_builtin_mirror_counts_when_provider_tools_and_sync_off(monk
     assert "durable_write_path_available=true" in output
 
 
+@pytest.mark.parametrize(
+    "tools_enabled,expected_code,expected_status",
+    [
+        ("true", 3, "no_write_path"),
+        ("false", 0, "intentional_read_only"),
+    ],
+)
+def test_doctor_host_builtin_mirror_respects_mirror_builtin_writes_false(
+    monkeypatch, tmp_path, capsys, tools_enabled, expected_code, expected_status
+):
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    monkeypatch.setenv("NOLDOMEM_API_KEY", "fixture")
+    monkeypatch.setenv("NOLDOMEM_SYNC_TURNS_ENABLED", "false")
+    monkeypatch.setenv("NOLDOMEM_TOOLS_ENABLED", tools_enabled)
+    monkeypatch.setenv("NOLDOMEM_MIRROR_BUILTIN_WRITES", "false")
+    (tmp_path / "config.yaml").write_text(
+        "memory: {provider: noldomem, memory_enabled: true, user_profile_enabled: true}\n"
+        "platform_toolsets: {signal: [memory]}\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(noldomem_doctor, "_resolve_hermes_memory_toolset", lambda config, platform: False)
+    monkeypatch.setattr(
+        noldomem_doctor,
+        "_resolve_hermes_builtin_mirror",
+        lambda config, platform: (_ for _ in ()).throw(AssertionError("mirror resolver must not run when disabled")),
+    )
+    assert noldomem_doctor.main(["--host", "hermes", "--platform", "signal"]) == expected_code
+    output = capsys.readouterr().out
+    assert "built_in_mirror_available=false" in output
+    assert "durable_write_path_available=false" in output
+    assert f"host_write_status={expected_status}" in output
+
+
 def test_doctor_host_compatibility_option_fails_unknown_not_false_no_write(monkeypatch, tmp_path, capsys):
     monkeypatch.setenv("HERMES_HOME", str(tmp_path))
     monkeypatch.setenv("NOLDOMEM_API_KEY", "fixture")

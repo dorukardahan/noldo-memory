@@ -201,9 +201,9 @@ key, agent, namespace, or host path. The host must select
 `host_provider_not_selected` (exit 3), even if standalone adapter
 credentials exist. A configured provider with turn sync off and tools gated
 returns `no_write_path` (exit 3). Successful built-in
-memory writes can also mirror to NoldoMem when the native memory store and
-`memory` toolset are enabled; with turn sync, provider tools, and native
-mirroring all off the result is `intentional_read_only` (exit 0). On hosts
+memory writes can also mirror to NoldoMem when `mirror_builtin_writes`, the
+native memory store, and the `memory` toolset are enabled; with turn sync,
+provider tools, and native mirroring all off the result is `intentional_read_only` (exit 0). On hosts
 with the version-dependent
 `external_tools_enabled_when_memory_toolset_disabled` compatibility option,
 the affected tool projection is `unknown`, never an unverified false. An

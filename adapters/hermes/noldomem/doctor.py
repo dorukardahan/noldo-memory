@@ -140,10 +140,11 @@ def _host_write_diagnostic(cfg, platform: str, configured: bool) -> int:
                 exposed = _resolve_hermes_memory_toolset(config, platform)
             except Exception:
                 exposed = None
-        try:
-            mirror = _resolve_hermes_builtin_mirror(config, platform)
-        except Exception:
-            mirror = None
+        if cfg.mirror_builtin_writes:
+            try:
+                mirror = _resolve_hermes_builtin_mirror(config, platform)
+            except Exception:
+                mirror = None
 
     durable = configured and selected and (sync or exposed is True or mirror is True)
     uncertain = exposed is None or mirror is None
