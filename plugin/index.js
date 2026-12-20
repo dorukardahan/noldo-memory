@@ -25,7 +25,7 @@ import {
   registerNativeLifecycleCapture,
 } from "./src/hooks.js";
 
-export const NOLDOMEM_PLUGIN_VERSION = "2.0.3";
+export const NOLDOMEM_PLUGIN_VERSION = "2.0.4";
 
 export default definePluginEntry({
   id: "noldomem",

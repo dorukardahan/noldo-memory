@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.0.4] - 2026-12-20
+
+### Fixed
+- Session-end TODO hook capture now matches complete structurally marked lines before applying the 150-character storage limit with an ellipsis marker instead of silently truncating at 80 characters (#31).
+- Hermes `doctor.py --host hermes --platform <name>` now diagnoses gated memory write paths (including `memory.provider` selection, `disabled_toolsets`, `mirror_builtin_writes`, and native memory mirroring) without contacting the backend (#42).
+- Added authenticated read-only `POST /v1/capture/status` reconciliation for Hermes turn-capture timeouts; any incomplete, blocked, or failed status response is converted to an explicit ambiguous outcome without blind replay (#43).
+
+### Documentation
+- Clarified OpenClaw and Hermes Agent support in the README header and opening summary (#33).
+
+All runtime manifests are coordinated at 2.0.4. No database migration is required. Publishing this release does not deploy it or change configuration in existing installations.
+
 ## [2.0.3] - 2026-12-18
 
 ### Fixed
