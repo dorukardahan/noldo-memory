@@ -1,10 +1,10 @@
-# NoldoMem — Long-Term Memory for OpenClaw AI Agents
+# NoldoMem — Long-Term Memory for OpenClaw and Hermes Agent
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/dorukardahan/noldo-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/dorukardahan/noldo-memory/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://python.org)
 
-> Long-term memory for [OpenClaw](https://github.com/openclaw/openclaw) AI agents. Named after the Noldor — Tolkien's elves renowned for deep knowledge and craft.
+> Long-term memory for [OpenClaw](https://github.com/openclaw/openclaw) and [Hermes Agent](https://github.com/NousResearch/hermes-agent). Named after the Noldor — Tolkien's elves renowned for deep knowledge and craft.
 
 NoldoMem provides per-agent long-term storage, hybrid retrieval and evidence-aware
 memory through OpenClaw and Hermes adapters. Recall depends on capture coverage,
