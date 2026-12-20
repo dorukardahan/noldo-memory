@@ -25,7 +25,7 @@ import {
   registerNativeLifecycleCapture,
 } from "./src/hooks.js";
 
-export const NOLDOMEM_PLUGIN_VERSION = "1.27.16";
+export const NOLDOMEM_PLUGIN_VERSION = "2.0.3";
 
 export default definePluginEntry({
   id: "noldomem",
@@ -44,11 +44,14 @@ export default definePluginEntry({
         `${process.env.HOME || "~"}/.noldomem/memory-api-key`,
       defaultNamespace: rawCfg.defaultNamespace || "default",
       enableAutoRecall: rawCfg.enableAutoRecall ?? false,
+      recallAllNamespaces: rawCfg.recallAllNamespaces ?? false,
       enableAutoCapture: rawCfg.enableAutoCapture ?? false,
+      autoCaptureSource: rawCfg.autoCaptureSource ?? "agent_end",
       enableOperationalCapture: rawCfg.enableOperationalCapture ?? true,
       enableCompactionCapture: rawCfg.enableCompactionCapture ?? true,
       enableSubagentCapture: rawCfg.enableSubagentCapture ?? true,
       recallLimit: rawCfg.recallLimit ?? 5,
+      recallMinSemanticScore: rawCfg.recallMinSemanticScore,
       recallMaxTokens: rawCfg.recallMaxTokens ?? 2000,
       captureMaxItems: rawCfg.captureMaxItems ?? 3,
       requestTimeoutMs: rawCfg.requestTimeoutMs ?? 15000,
@@ -71,7 +74,7 @@ export default definePluginEntry({
     // Optional: auto-capture after each turn
     if (cfg.enableAutoCapture) {
       registerAutoCapture(api, client, cfg);
-      api.logger.info("noldomem: auto-capture enabled (agent_end)");
+      api.logger.info(`noldomem: auto-capture configured (${cfg.autoCaptureSource})`);
     }
 
     registerNativeLifecycleCapture(api, client, cfg);

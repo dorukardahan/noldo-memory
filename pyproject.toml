@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta:__legacy__"
 
 [project]
 name = "noldo-memory"
-version = "1.27.16"
+version = "2.0.3"
 description = "Long-term memory for AI agents — hybrid search, Turkish NLP, per-agent routing"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -16,7 +16,6 @@ dependencies = [
     "numpy>=1.24.0",
     "sqlite-vec>=0.1.1",
     "dateparser>=1.2.0",
-    "zeyrek>=0.1.3",
     "rapidfuzz>=3.0.0",
     "fastapi>=0.109.0",
     "uvicorn>=0.27.0",
