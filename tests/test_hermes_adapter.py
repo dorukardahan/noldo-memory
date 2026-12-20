@@ -1,3 +1,4 @@
+import http.client
 import json
 import os
 import re
@@ -1873,6 +1874,43 @@ def test_sync_timeout_reconciles_only_exact_complete_capture(monkeypatch, tmp_pa
 
     client.capture = precommit_failure
     with pytest.raises(RuntimeError, match="storage error"):
+        provider.sync_turn("Aurora dome opens on Friday", "Acknowledged", messages=messages)
+
+
+@pytest.mark.parametrize(
+    "status_error",
+    [
+        json.JSONDecodeError("truncated", "{", 1),
+        UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid start byte"),
+        http.client.IncompleteRead(b'{"state":'),
+        ConnectionResetError("connection reset by peer"),
+    ],
+)
+def test_sync_timeout_converts_all_status_call_failures_to_ambiguous(monkeypatch, tmp_path, status_error):
+    provider = _configured_provider(monkeypatch, tmp_path, sync_turns_enabled=True)
+    client = NoldoMemHTTPClient("https://example.test", "test-api-key", 1.25)
+
+    def fake_urlopen(req, timeout):
+        if req.full_url.endswith("/v1/capture"):
+            raise TimeoutError("timed out")
+
+        class BrokenResponse:
+            def read(self):
+                if isinstance(status_error, json.JSONDecodeError):
+                    return b"{truncated"
+                if isinstance(status_error, UnicodeDecodeError):
+                    return b"\xff\xfe"
+                raise status_error
+
+            def close(self):
+                pass
+
+        return BrokenResponse()
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    provider._client = client
+    messages = [{"role": "user", "content": "Aurora dome opens on Friday"}]
+    with pytest.raises(RuntimeError, match="ambiguous"):
         provider.sync_turn("Aurora dome opens on Friday", "Acknowledged", messages=messages)
 
 

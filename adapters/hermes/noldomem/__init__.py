@@ -686,7 +686,7 @@ class NoldoMemProvider(MemoryProvider):
                                 # turn this ambiguous result into a verified receipt.
                                 try:
                                     status = client.capture_status(capture_body)
-                                except (AttributeError, RuntimeError):
+                                except Exception:
                                     status = None
                                 if not isinstance(status, dict) or status.get("state") != "complete":
                                     raise RuntimeError("NoldoMem capture outcome ambiguous after timeout") from exc
